@@ -1,0 +1,109 @@
+
+🛠️ **System & Information
+1. `ver` – Show Windows version
+2. `systeminfo` – Detailed system info (OS, hardware, patches)
+3. `wmic os get caption,version` – Get OS name and version via WMI
+4. `hostname` – Display computer name
+5. `ipconfig` – Show IP configuration (network adapters)
+6. `ipconfig /all` – Show full network configuration
+7. `ipconfig /release` – Release current IP address
+8. `ipconfig /renew` – Renew IP address (DHCP)
+9. `ipconfig /flushdns` – Clear DNS cache
+10. `netstat -an` – Show all active network connections and ports
+11. `netstat -ano` – Show connections with process IDs (PIDs)
+12. `tasklist` – List all running processes
+13. `tasklist /svc` – List processes with associated services
+14. `taskkill /PID 1234 /F` – Force kill process by PID
+15. `taskkill /IM notepad.exe /F` – Kill process by name
+16. `taskkill /F /FI "USERNAME eq %USERNAME%"` – Kill all processes for current user
+17. `sc query` – List all services
+18. `sc query type= service state= all` – List all services (detailed)
+19. `net start` – List running services
+20. `net stop ServiceName` – Stop a service
+21. `net start ServiceName` – Start a service
+22. `services.msc` – Open Services GUI (run command)
+23. `msinfo32` – Open System Information GUI
+24. `dxdiag` – Open DirectX Diagnostic Tool
+25. `shutdown /s /t 0` – Shut down immediately
+26. `shutdown /r /t 0` – Restart immediately
+27. `shutdown /l` – Log off current user
+28. `shutdown /a` – Abort a pending shutdown
+29. `powercfg /energy` – Generate energy efficiency report (PowerShell)
+30. `powercfg /batteryreport` – Generate battery usage report (laptops)
+
+
+
+ 📁 File & Directory Management
+31. `dir` – List files and folders in current directory
+32. `dir /w` – Wide format listing
+33. `dir /s` – List files recursively (including subfolders)
+34. `cd` – Change directory
+35. `cd ..` – Go up one directory
+36. `cd \` – Go to root of current drive
+37. `mkdir FolderName` – Create a new directory
+38. `rmdir FolderName` – Remove empty directory
+39. `rmdir /s FolderName` – Remove directory and all contents (recursive)
+40. `del FileName` – Delete a file
+41. `del *.tmp` – Delete all .tmp files
+42. `del /f /q *.log` – Force delete quiet mode
+43. `copy file1.txt file2.txt` – Copy file
+44. `xcopy Source Destination /E /I` – Copy directories recursively (includes subfolders)
+45. `robocopy C:\Source D:\Backup /MIR` – Robust file copy with mirroring (better than xcopy)
+46. `move file.txt D:\NewLocation\` – Move/rename file
+47. `ren oldname.txt newname.txt` – Rename file
+48. `type filename.txt` – Display contents of a text file
+49. `more < filename.txt` – Display file one screen at a time
+50. `findstr "searchterm" filename.txt` – Search for text in file
+51. `findstr /S /I "error" *.log` – Find "error" in all .log files recursively (case-insensitive)
+52. `attrib` – View file attributes (R=Read-only, H=Hidden, S=System)
+53. `attrib +h filename` – Hide file
+54. `attrib -h filename` – Unhide file
+55. `chkdsk C:` – Check disk for errors
+56. `chkdsk C: /f` – Fix disk errors (requires reboot)
+57. `defrag C: /U /V` – Defragment drive (legacy; SSDs should not be defragged)
+58. `fsutil fsinfo drives` – List all drives
+59. `fsutil fsinfo ntfsinfo C:` – Show NTFS volume info
+60. `echo Hello > file.txt` – Create or overwrite file with text
+61. `echo Hello >> file.txt` – Append text to file
+62. `cls` – Clear screen
+
+
+
+ 🌐Networking & Connectivity
+63. `ping google.com` – Test connectivity to host
+64. `ping -t google.com` – Continuous ping (press Ctrl+C to stop)
+65. `tracert google.com` – Trace route to destination
+66. `nslookup google.com` – Query DNS to resolve domain name
+67. `arp -a` – Show ARP table (IP to MAC mapping)
+68. `net view` – List computers in local network domain/workgroup
+69. `net use` – List mapped network drives
+70. `net use Z: \\server\share` – Map network drive
+71. `net use Z: /delete` – Disconnect mapped drive
+72. `netsh interface show interface` – Show network interface status
+73. `netsh wlan show profiles` – Show saved Wi-Fi profiles
+74. `netsh wlan show profile name="WiFiName" key=clear` – Show Wi-Fi password
+75. `route print` – Display routing table
+
+
+ 💡  Tips
+- Use `help [command]` to get help on any command (e.g., `help dir`)
+- Use `| more` at end of command to page output (e.g., `tasklist | more`)
+- Press **Tab** for auto-completion of filenames/folders
+- Press **↑ ↓** to cycle through command history
+- Run Command Prompt as **Administrator** for full privileges (right-click → Run as administrator)
+- Combine commands with `&&` (run next if previous succeeds) or `||` (run next if previous fails)
+
+
+
+✅ **Recommended for Daily Use**
+- `ipconfig /flushdns` – Fix DNS issues
+- `ping` + `tracert` – Diagnose network problems
+- `tasklist` + `taskkill` – Kill unresponsive apps
+- `dir /s` + `findstr` – Search files across folders
+- `netsh wlan show profiles` – Recover forgotten Wi-Fi passwords
+- `robocopy` – Best for reliable file copying
+- `shutdown /r /t 0` – Quick restart
+- `cls` – Keep your terminal clean!
+
+
+> 💡 *Tip: Learn PowerShell (`Get-Process`, `Get-Service`, `Get-NetIPConfiguration`) for modern Windows management — it’s more powerful and scriptable than cmd.exe.*
